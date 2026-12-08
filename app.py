@@ -45,7 +45,7 @@ def handle_submit(payload: PasswordPayload, request: Request):
 
 @app.get("/logs")
 def view_logs(key: str = ""):
-    if key != "my_secret_key":
+    if key != "key":
         return JSONResponse({"error": "unauthorized"}, status_code=401)
     if not LOG_FILE.exists():
         return HTMLResponse("<pre>Пока записей нет.</pre>")
